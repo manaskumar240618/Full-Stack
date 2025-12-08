@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Pattern Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        select, input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pattern {
+            line-height: 1.8;
+            white-space: pre;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .pattern .row {
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .pattern .row:nth-child(odd) {
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        }
+
+        .pattern .row:nth-child(even) {
+            background: linear-gradient(90deg, transparent, rgba(118, 75, 162, 0.1), transparent);
+        }
+
+        .pattern .num {
+            display: inline-block;
+            padding: 2px 6px;
+            margin: 0 2px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .pattern .row:nth-child(odd) .num {
+            color: #667eea;
+        }
+
+        .pattern .row:nth-child(even) .num {
+            color: #764ba2;
+        }
+
+        .pattern .num:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Number Pattern Generator</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="patternType">Pattern Type:</label>
+                <select id="patternType">
+                    <option value="rightTriangle">Right Triangle</option>
+                    <option value="leftTriangle">Left Triangle</option>
+                    <option value="pyramid">Pyramid</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="invertedPyramid">Inverted Pyramid</option>
+                    <option value="hollowPyramid">Hollow Pyramid</option>
+                    <option value="numberPyramid">Number Pyramid</option>
+                    <option value="floydTriangle">Floyd's Triangle</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="rows">Number of Rows:</label>
+                <input type="number" id="rows" value="5" min="1" max="15">
+            </div>
+
+            <div class="control-group">
+                <button onclick="generatePattern()">Generate Pattern</button>
+            </div>
+        </div>
+
+        <div class="output">
+            <div class="pattern" id="output"></div>
+        </div>
+    </div>
+
+    <script>
+ 
+        window.onload = () => generatePattern();
+
+        function generatePattern() {
+            const type = document.getElementById('patternType').value;
+            const rows = parseInt(document.getElementById('rows').value);
+            const output = document.getElementById('output');
+
+            let pattern = '';
+
+            switch(type) {
+                case 'rightTriangle':
+                    pattern = rightTriangle(rows);
+                    break;
+                case 'leftTriangle':
+                    pattern = leftTriangle(rows);
+                    break;
+                case 'pyramid':
+                    pattern = pyramid(rows);
+                    break;
+                case 'diamond':
+                    pattern = diamond(rows);
+                    break;
+                case 'invertedPyramid':
+                    pattern = invertedPyramid(rows);
+                    break;
+                case 'hollowPyramid':
+                    pattern = hollowPyramid(rows);
+                    break;
+                case 'numberPyramid':
+                    pattern = numberPyramid(rows);
+                    break;
+                case 'floydTriangle':
+                    pattern = floydTriangle(rows);
+                    break;
+            }
+
+            output.innerHTML = pattern;
+        }
+
+        function rightTriangle(rows) {
+            let result = '';
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        
+        function leftTriangle(rows) {
+            let result = '';
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+            
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        function pyramid(rows) {
+            let result = '';
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                for (let j = i - 1; j >= 1; j--) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        function diamond(rows) {
+            let result = '';
+            
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                for (let j = i - 1; j >= 1; j--) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            
+            for (let i = rows - 1; i >= 1; i--) {
+                result += '<span class="row">';
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                for (let j = i - 1; j >= 1; j--) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            
+            return result;
+        }
+
+        function invertedPyramid(rows) {
+            let result = '';
+            for (let i = rows; i >= 1; i--) {
+                result += '<span class="row">';
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                for (let j = i - 1; j >= 1; j--) {
+                    result += `<span class="num">${j}</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        function hollowPyramid(rows) {
+            let result = '';
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                
+                if (i === 1 || i === rows) {
+                    for (let j = 1; j <= i; j++) {
+                        result += `<span class="num">${j}</span>`;
+                    }
+                    for (let j = i - 1; j >= 1; j--) {
+                        result += `<span class="num">${j}</span>`;
+                    }
+                } else {
+                    result += `<span class="num">1</span>`;
+                    for (let j = 1; j <= (i - 1) * 2 - 1; j++) {
+                        result += '<span class="num">&nbsp;&nbsp;</span>';
+                    }
+                    result += `<span class="num">1</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        function numberPyramid(rows) {
+            let result = '';
+            let num = 1;
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                for (let j = 1; j <= rows - i; j++) {
+                    result += '<span class="num">&nbsp;&nbsp;</span>';
+                }
+                let startNum = num;
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${num++}</span>`;
+                }
+                num--;
+                for (let j = i - 1; j >= 1; j--) {
+                    result += `<span class="num">${--num}</span>`;
+                }
+                num = startNum + 1;
+                result += '</span>\n';
+            }
+            return result;
+        }
+
+        function floydTriangle(rows) {
+            let result = '';
+            let num = 1;
+            for (let i = 1; i <= rows; i++) {
+                result += '<span class="row">';
+                for (let j = 1; j <= i; j++) {
+                    result += `<span class="num">${num++}</span>`;
+                }
+                result += '</span>\n';
+            }
+            return result;
+        }
+    </script>
+</body>
+</html>
